@@ -22,4 +22,7 @@ jobs:
 
       - name: Deploy to server
         run: |
-          rsync -avz --delete ./ ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_IP }}:/var/www/html/
+          rsync -avz \
+--exclude ".git" \
+--exclude ".github" \
+./ ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_IP }}:/var/www/html/
