@@ -56,7 +56,7 @@ $latency = round(($end_time - $start_time) * 1000, 2);
 </div>
 
 <div class="top-bar">
-    <h2>Inventory System</h2>
+    <h2>උසාවිගත කිරීමට ඇති නඩු</h2>
     <div class="total-box">
         Total Records: <?php echo $total_records; ?>
     </div>
