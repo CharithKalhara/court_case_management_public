@@ -2,7 +2,7 @@
 session_start();
 
 $start_time = $_SERVER["REQUEST_TIME_FLOAT"];
-$db = new SQLite3('nadu.db');
+$db = new SQLite3('/var/www/data/nadu.db');
 
 // total count
 $total_records = $db->querySingle("SELECT COUNT(*) FROM nadu");
