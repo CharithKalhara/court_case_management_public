@@ -5,7 +5,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 // connect to SQLite
-$conn = new SQLite3('nadu.db');
+$conn = new SQLite3('/var/www/data/nadu.db');
 
 // check connection
 if (!$conn) {
