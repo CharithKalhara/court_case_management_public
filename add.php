@@ -39,7 +39,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     <input name="case_no" type="number" placeholder="නඩු අංකය" required><br><br>
 
-    <input name="samithiya" placeholder="සමිතිගේ නම" required><br><br>
+    <input name="samithiya" placeholder="සමිතියේ නම" required><br><br>
 
     <input name="received_date" type="date" required><br><br>
 
