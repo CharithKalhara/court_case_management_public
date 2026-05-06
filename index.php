@@ -13,7 +13,6 @@ if (!isset($_SESSION['user'])) {
     exit();
 }
 
-<?php
 $start_db = microtime(true);
 
 try {
@@ -31,7 +30,6 @@ try {
 
 $end_db = microtime(true);
 $db_latency = round(($end_db - $start_db) * 1000, 2);
-?>
 
 <!DOCTYPE html>
 <meta charset="UTF-8">
