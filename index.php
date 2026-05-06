@@ -13,13 +13,24 @@ if (!isset($_SESSION['user'])) {
     exit();
 }
 
-// DB check
+<?php
 $start_db = microtime(true);
-$result_check = $db->querySingle("SELECT 1");
-$end_db = microtime(true);
 
+try {
+    $result_check = $db->querySingle("SELECT 1");
+
+    if ($result_check === false) {
+        throw new Exception("Query failed");
+    }
+
+    $status = "🟢 Online";
+
+} catch (Exception $e) {
+    $status = "🔴 DB Error";
+}
+
+$end_db = microtime(true);
 $db_latency = round(($end_db - $start_db) * 1000, 2);
-$status = $result_check ? "🟢 Online" : "🔴 DB Error";
 ?>
 
 <!DOCTYPE html>
