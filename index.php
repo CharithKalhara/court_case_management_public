@@ -4,55 +4,60 @@ session_start();
 $start_time = $_SERVER["REQUEST_TIME_FLOAT"];
 $db = new SQLite3('/var/www/data/nadu.db');
 
-// total count
-$total_records = $db->querySingle("SELECT COUNT(*) FROM nadu");
-
 // login check
 if (!isset($_SESSION['user'])) {
     header("Location: login.php");
     exit();
 }
 
-// DB check
-$start_db = microtime(true);
-$result_check = $db->querySingle("SELECT 1");
-$end_db = microtime(true);
+// total count
+$total_records = $db->querySingle("SELECT COUNT(*) FROM nadu");
 
-$db_latency = round(($end_db - $start_db) * 1000, 2);
-$status = $result_check ? "🟢 Online" : "🔴 DB Error";
+// DB check (initial load only)
+try {
+    $result_check = $db->querySingle("SELECT 1");
+    $status = $result_check ? "🟢 Online" : "🔴 DB Error";
+} catch (Exception $e) {
+    $status = "🔴 DB Error";
+}
 ?>
 
 <!DOCTYPE html>
-<meta charset="UTF-8">
 <html>
 <head>
-    <title>Inventory</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        .top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .total-box {
-            font-weight: bold;
-            font-size: 18px;
-            color: green;
-        }
-    </style>
+<meta charset="UTF-8">
+<title>Inventory</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.total-box {
+    font-weight: bold;
+    font-size: 18px;
+    color: green;
+}
+
+.status-bar {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+</style>
 </head>
+
 <body>
 
-<?php
-$end_time = microtime(true);
-$latency = round(($end_time - $start_time) * 1000, 2);
-?>
-
 <div class="status-bar">
-    <div> <?php echo $status; ?>  |
-    Server: <span id="realLatency">...</span> |
-    DB: <?php echo $db_latency; ?> ms |
-    <span id="liveClock"></span></div><br>
+    <div>
+        <span id="netStatus">Checking...</span> |
+        Server: <span id="realLatency">...</span> |
+        DB: <span id="dbStatus"><?php echo $status; ?></span> |
+        <span id="liveClock"></span>
+    </div>
 </div>
 
 <div class="top-bar">
@@ -66,19 +71,19 @@ $latency = round(($end_time - $start_time) * 1000, 2);
 
 <form method="GET">
 
-    <input type="text" name="company" placeholder="සමිතියේ නම"
-           value="<?= $_GET['company'] ?? '' ?>">
+<input type="text" name="company" placeholder="සමිතියේ නම"
+       value="<?= $_GET['company'] ?? '' ?>">
 
-    <input type="number" name="year" placeholder="වර්ෂය"
-           value="<?= $_GET['year'] ?? '' ?>">
+<input type="number" name="year" placeholder="වර්ෂය"
+       value="<?= $_GET['year'] ?? '' ?>">
 
-    <input type="number" name="case_no" placeholder="නඩු අංකය"
-           value="<?= $_GET['case_no'] ?? '' ?>">
+<input type="number" name="case_no" placeholder="නඩු අංකය"
+       value="<?= $_GET['case_no'] ?? '' ?>">
 
-    <input type="number" step="0.01" name="amount" placeholder="මුදල"
-           value="<?= $_GET['amount'] ?? '' ?>">
+<input type="number" step="0.01" name="amount" placeholder="මුදල"
+       value="<?= $_GET['amount'] ?? '' ?>">
 
-    <button type="submit">Filter</button>
+<button type="submit">Filter</button>
 
 </form>
 
@@ -103,7 +108,6 @@ $amount = trim($_GET['amount'] ?? '');
 $sql = "SELECT * FROM nadu WHERE 1=1";
 $params = [];
 
-// build query dynamically
 if ($company !== '') {
     $sql .= " AND company_name LIKE :company";
     $params[':company'] = "%$company%";
@@ -128,7 +132,6 @@ $sql .= " ORDER BY created_at DESC";
 
 $stmt = $db->prepare($sql);
 
-// bind values
 foreach ($params as $key => $value) {
     if (is_int($value)) {
         $stmt->bindValue($key, $value, SQLITE3_INTEGER);
@@ -140,8 +143,7 @@ foreach ($params as $key => $value) {
 }
 
 $result = $stmt->execute();
-?>
-<?php
+
 $found = false;
 
 while ($row = $result->fetchArray(SQLITE3_ASSOC)) {
@@ -166,11 +168,68 @@ if (!$found) {
 }
 ?>
 </table>
+
 <script>
+// ----------------------
+// NETWORK STATUS (instant)
+// ----------------------
+function updateNetworkStatus() {
+    const el = document.getElementById("netStatus");
+
+    if (navigator.onLine) {
+        el.innerText = "🟢 Online";
+        el.style.color = "green";
+    } else {
+        el.innerText = "🔴 Offline";
+        el.style.color = "red";
+    }
+}
+
+window.addEventListener("online", updateNetworkStatus);
+window.addEventListener("offline", updateNetworkStatus);
+updateNetworkStatus();
+
+
+// ----------------------
+// SERVER + DB CHECK
+// ----------------------
+async function checkServer() {
+    try {
+        const res = await fetch("health.php", { cache: "no-store" });
+        const data = await res.json();
+
+        const dbEl = document.getElementById("dbStatus");
+
+        if (data.status === "ok") {
+            dbEl.innerText = "🟢 OK";
+            dbEl.style.color = "green";
+        } else {
+            dbEl.innerText = "🔴 DB Error";
+            dbEl.style.color = "orange";
+        }
+
+    } catch (e) {
+        document.getElementById("netStatus").innerText = "🔴 Offline";
+    }
+}
+
+setInterval(checkServer, 5000);
+checkServer();
+
+
+// ----------------------
+// LATENCY
+// ----------------------
 window.addEventListener("load", function () {
-    let loadTime = performance.now(); // in ms
-    document.getElementById("realLatency").innerText = loadTime.toFixed(2) + " ms";
+    let loadTime = performance.now();
+    document.getElementById("realLatency").innerText =
+        loadTime.toFixed(2) + " ms";
 });
+
+
+// ----------------------
+// CLOCK
+// ----------------------
 function updateClock() {
     let now = new Date().toLocaleString("en-GB", { timeZone: "Asia/Colombo" });
     let date = new Date(now);
@@ -189,5 +248,6 @@ function updateClock() {
 setInterval(updateClock, 1000);
 updateClock();
 </script>
+
 </body>
 </html>
