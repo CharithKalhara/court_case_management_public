@@ -26,7 +26,7 @@ $status = $result_check ? "🟢 Online" : "🔴 DB Error";
 <meta charset="UTF-8">
 <html>
 <head>
-    <title>Inventory</title>
+    <title>උසාවිගත කිරීමට ඇති නඩු</title>
     <link rel="stylesheet" href="style.css">
     <style>
         .top-bar {
