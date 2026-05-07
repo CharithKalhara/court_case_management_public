@@ -222,6 +222,13 @@ function clearMessage() {
 
 function deleteRecord(year, caseNo) {
 
+    let row = document.getElementById(`row-${year}-${caseNo}`);
+
+    if (row) {
+        row.style.opacity = "0.5";
+        row.style.pointerEvents = "none";
+    }
+
     fetch(`delete.php?year=${year}&case_no=${caseNo}`)
     .then(response => response.text())
     .then(data => {
@@ -229,12 +236,14 @@ function deleteRecord(year, caseNo) {
         data = data.trim();
 
         if (data !== "success") {
-            showMessage(data);
+
+            if (row) {
+                row.style.opacity = "1";
+                row.style.pointerEvents = "auto";
+            }
+
             return;
         }
-        clearMessage();
-
-        let row = document.getElementById(`row-${year}-${caseNo}`);
 
         if (row) {
             row.remove();
@@ -251,10 +260,9 @@ function deleteRecord(year, caseNo) {
     })
     .catch(error => {
 
-        if (!navigator.onLine) {
-          showMessage("No internet connection");  
-        } else {
-            showMessage("Server connection failed");
+        if (row) {
+            row.style.opacity = "1";
+            row.style.pointerEvents = "auto";
         }
 
         console.error(error);
