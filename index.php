@@ -49,7 +49,7 @@ $latency = round(($end_time - $start_time) * 1000, 2);
 ?>
 
 <div class="status-bar">
-    <div> <?php echo $status; ?>  |
+    <div> <span id="systemStatus"><?php echo $status; ?></span> |
     Server: <span id="realLatency">...</span> |
     DB: <?php echo $db_latency; ?> ms |
     <span id="liveClock"></span></div><br>
@@ -266,6 +266,8 @@ setInterval(async () => {
 
         await fetch("ping.php?" + Date.now());
 
+        document.getElementById("systemStatus").innerText = "🟢 Online";
+
         if (wasOffline) {
             location.reload();
         }
@@ -275,6 +277,9 @@ setInterval(async () => {
     } catch {
 
         wasOffline = true;
+
+        document.getElementById("systemStatus").innerText = "🔴 Offline";
+
         showMessage("No internet connection");
     }
 
