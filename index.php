@@ -58,7 +58,7 @@ $latency = round(($end_time - $start_time) * 1000, 2);
 <div class="top-bar">
     <h2>උසාවිගත කිරීමට ඇති නඩු</h2>
     <div class="total-box">
-        Total Records: <?php echo $total_records; ?>
+        Total Records: <span id="recordCount"><?php echo $total_records; ?></span>
     </div>
 </div>
 
@@ -206,6 +206,13 @@ function deleteRecord(year, caseNo) {
 
         if (row) {
             row.remove();
+
+            // update total count
+            let countElement = document.getElementById("recordCount");
+
+            let current = parseInt(countElement.innerText);
+
+            countElement.innerText = current - 1;
         }
 
     })
