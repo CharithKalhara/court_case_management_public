@@ -206,11 +206,6 @@ function showMessage(message) {
     box.innerText = message;
     box.style.display = "block";
 
-    setTimeout(() => {
-        box.style.display = "none";
-    }, 4000);
-}
-
 
     window.addEventListener("offline", () => {
         showMessage("No internet connection");
