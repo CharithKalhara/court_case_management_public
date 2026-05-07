@@ -212,14 +212,20 @@ function showMessage(message) {
         showMessage("No internet connection");
     });
 
-    window.addEventListener("online", () => {
+    let wasOffline = false;
 
-    showMessage("Internet connection restored");
-
-    setTimeout(() => {
-        location.reload();
-    }, 1000);
+    window.addEventListener("offline", () => {
+        wasOffline = true;
+        showMessage("No internet connection");
     });
+
+    setInterval(() => {
+
+    if (wasOffline && navigator.onLine) {
+        location.reload();
+    }
+
+}, 2000);
 
 function clearMessage() {
 
