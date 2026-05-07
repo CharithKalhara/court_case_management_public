@@ -216,6 +216,14 @@ function showMessage(message) {
         showMessage("Internet connection restored");
     });
 
+function clearMessage() {
+
+    let box = document.getElementById("messageBox");
+
+    box.style.display = "none";
+    box.innerText = "";
+}
+
 function deleteRecord(year, caseNo) {
 
     if (!navigator.onLine) {
@@ -233,6 +241,7 @@ function deleteRecord(year, caseNo) {
             showMessage(data);
             return;
         }
+        clearMessage();
 
         let row = document.getElementById(`row-${year}-${caseNo}`);
 
