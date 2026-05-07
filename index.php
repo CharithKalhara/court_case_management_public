@@ -154,10 +154,9 @@ while ($row = $result->fetchArray(SQLITE3_ASSOC)) {
         <td>{$row['received_date']}</td>
         <td>Rs. " . number_format($row['amount'], 2) . "</td>
         <td>
-            <a href="javascript:void(0)"
-                onclick="deleteRecord({$row['year']}, {$row['case_no']})">
+            echo "<a href='#' onclick='deleteRecord({$row['year']}, {$row['case_no']}); return false;'>
                 Delete
-            </a>
+            </a>";
         </td>
     </tr>";
 }
