@@ -283,7 +283,7 @@ setInterval(async () => {
             "<span style='color:red;'>🔴 Offline</span>";
     }
 
-}, 3000);s
+}, 1000);s
 </script>
 </script>
 </body>
