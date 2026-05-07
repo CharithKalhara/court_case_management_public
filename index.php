@@ -266,13 +266,9 @@ setInterval(async () => {
 
         await fetch("ping.php?" + Date.now());
 
-        let status = document.getElementById("systemStatus");
-
-        status.innerText = "🟢 Online";
-        status.style.color = "limegreen";
-
         if (wasOffline) {
             location.reload();
+            return;
         }
 
         wasOffline = false;
