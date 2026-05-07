@@ -23,11 +23,11 @@ jobs:
 
       - name: Build Docker image
         run: |
-          docker build -t YOUR_DOCKER_USERNAME/nadu-app .
+          docker build -t charithkalhara/nadu-app .
 
       - name: Push Docker image
         run: |
-          docker push YOUR_DOCKER_USERNAME/nadu-app
+          docker push charithkalhara/nadu-app
 
       - name: Deploy to OCI
         uses: appleboy/ssh-action@master
@@ -37,13 +37,19 @@ jobs:
           key: ${{ secrets.OCI_SSH_KEY }}
 
           script: |
-            docker pull YOUR_DOCKER_USERNAME/nadu-app
+            echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
+
+            docker pull charithkalhara/nadu-app
 
             docker stop nadu || true
             docker rm nadu || true
+            docker stop nginx_server || true
+            docker rm nginx_server || true
+            docker stop php_app || true
+            docker rm php_app || true
 
             docker run -d \
               --name nadu \
               -p 80:80 \
               -v /home/ubuntu/nadu/data:/var/www/data \
-              YOUR_DOCKER_USERNAME/nadu-app
+              charithkalhara/nadu-app
