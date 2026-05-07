@@ -205,6 +205,7 @@ function showMessage(message) {
 
     box.innerText = message;
     box.style.display = "block";
+}
 
 
     window.addEventListener("offline", () => {
@@ -216,6 +217,11 @@ function showMessage(message) {
     });
 
 function deleteRecord(year, caseNo) {
+
+    if (!navigator.onLine) {
+    showMessage("No internet connection");
+    return;
+    }
 
     fetch(`delete.php?year=${year}&case_no=${caseNo}`)
     .then(response => response.text())
