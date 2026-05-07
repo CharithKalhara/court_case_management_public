@@ -37,7 +37,7 @@ jobs:
           key: ${{ secrets.OCI_SSH_KEY }}
 
           script: |
-            docker pull YOUR_DOCKER_USERNAME/nadu-app
+            docker pull charithkalhara/nadu-app
 
             docker stop nadu || true
             docker rm nadu || true
