@@ -266,7 +266,10 @@ setInterval(async () => {
 
         await fetch("ping.php?" + Date.now());
 
-        document.getElementById("systemStatus").innerText = "🟢 Online";
+        let status = document.getElementById("systemStatus");
+
+        status.innerText = "🟢 Online";
+        status.style.color = "limegreen";
 
         if (wasOffline) {
             location.reload();
@@ -280,10 +283,11 @@ setInterval(async () => {
 
         let status = document.getElementById("systemStatus");
 
-            status.innerText = "🔴 Offline";
-            status.style.color = "red";
+        status.innerText = "🔴 Offline";
+        status.style.color = "red";
 
-        showMessage("No internet connection");
+        document.getElementById("realLatency").innerText = "--";
+        document.getElementById("liveClock").innerText = "--";
     }
 
 }, 3000);
