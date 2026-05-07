@@ -280,6 +280,27 @@ function deleteRecord(year, caseNo) {
         console.error(error);
     });
 }
+let wasOffline = false;
+
+setInterval(async () => {
+
+    try {
+
+        await fetch("ping.php?" + Date.now());
+
+        if (wasOffline) {
+            location.reload();
+        }
+
+        wasOffline = false;
+
+    } catch {
+
+        wasOffline = true;
+        showMessage("No internet connection");
+    }
+
+}, 3000);
 </script>
 </script>
 </body>
