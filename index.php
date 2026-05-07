@@ -193,10 +193,6 @@ updateClock();
 
 function deleteRecord(year, caseNo) {
 
-    if (!confirm("Delete this record?")) {
-        return;
-    }
-
     fetch(`delete.php?year=${year}&case_no=${caseNo}`)
     .then(response => response.text())
     .then(data => {
