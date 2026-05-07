@@ -222,20 +222,11 @@ function clearMessage() {
 
 function deleteRecord(year, caseNo) {
 
-    // if offline do nothing
+    // block delete if system offline
     if (wasOffline) {
+        showMessage("No internet connection");
         return;
     }
-
-    let row = document.getElementById(`row-${year}-${caseNo}`);
-
-    if (!row) return;
-
-    let parent = row.parentNode;
-    let next = row.nextSibling;
-
-    // remove instantly
-    row.remove();
 
     fetch(`delete.php?year=${year}&case_no=${caseNo}`)
     .then(response => response.text())
@@ -243,24 +234,33 @@ function deleteRecord(year, caseNo) {
 
         data = data.trim();
 
+        // remove only after confirmed DB success
         if (data !== "success") {
-
-            parent.insertBefore(row, next);
+            showMessage(data);
             return;
         }
 
-        let countElement = document.getElementById("recordCount");
+        clearMessage();
 
-        let current = parseInt(countElement.innerText);
+        let row = document.getElementById(`row-${year}-${caseNo}`);
 
-        if (current > 0) {
-            countElement.innerText = current - 1;
+        if (row) {
+
+            row.remove();
+
+            let countElement = document.getElementById("recordCount");
+
+            let current = parseInt(countElement.innerText);
+
+            if (current > 0) {
+                countElement.innerText = current - 1;
+            }
         }
 
     })
     .catch(error => {
 
-        parent.insertBefore(row, next);
+        showMessage("Server connection failed");
 
         console.error(error);
     });
