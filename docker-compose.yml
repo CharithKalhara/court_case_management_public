@@ -1,17 +1,20 @@
 services:
-  php:
+
+  php_app:
     image: charithkalhara/nadu-app
     container_name: php_app
+    restart: always
     volumes:
       - ./data:/var/www/data
 
-  nginx:
+  nginx_server:
     image: nginx:latest
     container_name: nginx_server
+    restart: always
     ports:
       - "80:80"
     volumes:
       - ./:/var/www/html
       - ./nginx.conf:/etc/nginx/conf.d/default.conf
     depends_on:
-      - php
+      - php_app
