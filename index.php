@@ -49,10 +49,12 @@ $latency = round(($end_time - $start_time) * 1000, 2);
 ?>
 
 <div class="status-bar">
-    <div> <span id="systemStatus"><?php echo $status; ?></span> |
-    Server: <span id="realLatency">...</span> |
-    DB: <?php echo $db_latency; ?> ms |
-    <span id="liveClock"></span></div><br>
+    <div id="statusContent">
+        <?php echo $status; ?> |
+        Server: <span id="realLatency">...</span> |
+        DB: <?php echo $db_latency; ?> ms |
+        <span id="liveClock"></span>
+    </div><br>
 </div>
 <div id="messageBox" style="
     display:none;
@@ -273,20 +275,13 @@ setInterval(async () => {
 
         wasOffline = false;
 
-    } catch {
+    } } catch {
 
-        wasOffline = true;
+    wasOffline = true;
 
-        let status = document.getElementById("systemStatus");
-
-        status.innerText = "🔴 Offline";
-        status.style.color = "red";
-
-        document.getElementById("realLatency").innerText = "--";
-        document.getElementById("liveClock").innerText = "--";
-    }
-
-}, 3000);
+    document.getElementById("statusContent").innerHTML =
+        "<span style='color:red;'>🔴 Offline</span>";
+}
 </script>
 </script>
 </body>
