@@ -147,16 +147,16 @@ $found = false;
 while ($row = $result->fetchArray(SQLITE3_ASSOC)) {
     $found = true;
 
-    echo "<tr>
+    echo "<tr id='row-{$row['year']}-{$row['case_no']}'>
         <td>{$row['year']}</td>
         <td>{$row['case_no']}</td>
         <td>" . htmlspecialchars($row['company_name']) . "</td>
         <td>{$row['received_date']}</td>
         <td>Rs. " . number_format($row['amount'], 2) . "</td>
         <td>
-            <a href='delete.php?year={$row['year']}&case_no={$row['case_no']}'>
+            <button onclick='deleteRecord({$row['year']}, {$row['case_no']})'>
                 Delete
-            </a>
+            </button>
         </td>
     </tr>";
 }
@@ -188,6 +188,32 @@ function updateClock() {
 
 setInterval(updateClock, 1000);
 updateClock();
+
+
+
+function deleteRecord(year, caseNo) {
+
+    if (!confirm("Delete this record?")) {
+        return;
+    }
+
+    fetch(`delete.php?year=${year}&case_no=${caseNo}`)
+    .then(response => response.text())
+    .then(data => {
+
+        // remove row instantly
+        let row = document.getElementById(`row-${year}-${caseNo}`);
+
+        if (row) {
+            row.remove();
+        }
+
+    })
+    .catch(error => {
+        alert("Delete failed");
+        console.error(error);
+    });
+}
 </script>
 </body>
 </html>

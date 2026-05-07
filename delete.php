@@ -20,6 +20,6 @@ $stmt->bindValue(':case_no', $case_no, SQLITE3_INTEGER);
 
 $stmt->execute();
 
-header("Location: index.php");
+echo "success";
 exit();
 ?>
