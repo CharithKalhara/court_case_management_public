@@ -54,6 +54,16 @@ $latency = round(($end_time - $start_time) * 1000, 2);
     DB: <?php echo $db_latency; ?> ms |
     <span id="liveClock"></span></div><br>
 </div>
+<div id="messageBox" style="
+    display:none;
+    background:#ffebee;
+    color:#b71c1c;
+    padding:12px;
+    margin:10px 0;
+    border-radius:5px;
+    font-weight:bold;
+">
+</div>
 
 <div class="top-bar">
     <h2>උසාවිගත කිරීමට ඇති නඩු</h2>
@@ -189,6 +199,18 @@ function updateClock() {
 setInterval(updateClock, 1000);
 updateClock();
 
+function showMessage(message) {
+
+    let box = document.getElementById("messageBox");
+
+    box.innerText = message;
+    box.style.display = "block";
+
+    setTimeout(() => {
+        box.style.display = "none";
+    }, 4000);
+}
+
 function deleteRecord(year, caseNo) {
 
     fetch(`delete.php?year=${year}&case_no=${caseNo}`)
@@ -198,7 +220,7 @@ function deleteRecord(year, caseNo) {
         data = data.trim();
 
         if (data !== "success") {
-            alert(data);
+            showMessage(data);
             return;
         }
 
@@ -220,9 +242,9 @@ function deleteRecord(year, caseNo) {
     .catch(error => {
 
         if (!navigator.onLine) {
-            alert("No internet connection");
+          showMessage("No internet connection");  
         } else {
-            alert("Server connection failed");
+            showMessage("Server connection failed");
         }
 
         console.error(error);
