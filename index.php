@@ -211,6 +211,15 @@ function showMessage(message) {
     }, 4000);
 }
 
+
+window.addEventListener("offline", () => {
+    showMessage("No internet connection");
+});
+
+window.addEventListener("online", () => {
+    showMessage("Internet connection restored");
+});
+
 function deleteRecord(year, caseNo) {
 
     fetch(`delete.php?year=${year}&case_no=${caseNo}`)
