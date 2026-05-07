@@ -40,10 +40,10 @@ jobs:
 
             echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
 
-            docker pull charithkalhara/nadu-app
-
             docker compose down
 
-            docker image rm charithkalhara/nadu-app || true
+            docker rmi charithkalhara/nadu-app || true
 
-            docker compose up -d --build
+            docker pull charithkalhara/nadu-app
+
+            docker compose up -d --force-recreate
