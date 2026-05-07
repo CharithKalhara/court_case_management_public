@@ -212,13 +212,13 @@ function showMessage(message) {
 }
 
 
-window.addEventListener("offline", () => {
-    showMessage("No internet connection");
-});
+    window.addEventListener("offline", () => {
+        showMessage("No internet connection");
+    });
 
-window.addEventListener("online", () => {
-    showMessage("Internet connection restored");
-});
+    window.addEventListener("online", () => {
+        showMessage("Internet connection restored");
+    });
 
 function deleteRecord(year, caseNo) {
 
