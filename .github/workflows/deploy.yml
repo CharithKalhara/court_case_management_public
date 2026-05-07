@@ -23,11 +23,11 @@ jobs:
 
       - name: Build Docker image
         run: |
-          docker build -t YOUR_DOCKER_USERNAME/nadu-app .
+          docker build -t charithkalhara/nadu-app .
 
       - name: Push Docker image
         run: |
-          docker push YOUR_DOCKER_USERNAME/nadu-app
+          docker push charithkalhara/nadu-app
 
       - name: Deploy to OCI
         uses: appleboy/ssh-action@master
@@ -46,4 +46,4 @@ jobs:
               --name nadu \
               -p 80:80 \
               -v /home/ubuntu/nadu/data:/var/www/data \
-              YOUR_DOCKER_USERNAME/nadu-app
+              charithkalhara/nadu-app
