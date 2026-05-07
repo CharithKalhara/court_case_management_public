@@ -224,10 +224,14 @@ function deleteRecord(year, caseNo) {
 
     let row = document.getElementById(`row-${year}-${caseNo}`);
 
-    if (row) {
-        row.style.opacity = "0.5";
-        row.style.pointerEvents = "none";
-    }
+    if (!row) return;
+
+    // keep backup
+    let parent = row.parentNode;
+    let next = row.nextSibling;
+
+    // remove instantly
+    row.remove();
 
     fetch(`delete.php?year=${year}&case_no=${caseNo}`)
     .then(response => response.text())
@@ -237,33 +241,25 @@ function deleteRecord(year, caseNo) {
 
         if (data !== "success") {
 
-            if (row) {
-                row.style.opacity = "1";
-                row.style.pointerEvents = "auto";
-            }
+            // restore row if delete failed
+            parent.insertBefore(row, next);
 
             return;
         }
 
-        if (row) {
-            row.remove();
+        let countElement = document.getElementById("recordCount");
 
-            let countElement = document.getElementById("recordCount");
+        let current = parseInt(countElement.innerText);
 
-            let current = parseInt(countElement.innerText);
-
-            if (current > 0) {
-                countElement.innerText = current - 1;
-            }
+        if (current > 0) {
+            countElement.innerText = current - 1;
         }
 
     })
     .catch(error => {
 
-        if (row) {
-            row.style.opacity = "1";
-            row.style.pointerEvents = "auto";
-        }
+        // restore row if network/server failed
+        parent.insertBefore(row, next);
 
         console.error(error);
     });
