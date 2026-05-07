@@ -208,24 +208,7 @@ function showMessage(message) {
 }
 
 
-    window.addEventListener("offline", () => {
-        showMessage("No internet connection");
-    });
-
-    let wasOffline = false;
-
-    window.addEventListener("offline", () => {
-        wasOffline = true;
-        showMessage("No internet connection");
-    });
-
-    setInterval(() => {
-
-    if (wasOffline && navigator.onLine) {
-        location.reload();
-    }
-
-}, 2000);
+    
 
 function clearMessage() {
 
@@ -236,11 +219,6 @@ function clearMessage() {
 }
 
 function deleteRecord(year, caseNo) {
-
-    if (!navigator.onLine) {
-    showMessage("No internet connection");
-    return;
-    }
 
     fetch(`delete.php?year=${year}&case_no=${caseNo}`)
     .then(response => response.text())
