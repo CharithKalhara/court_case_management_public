@@ -278,7 +278,10 @@ setInterval(async () => {
 
         wasOffline = true;
 
-        document.getElementById("systemStatus").innerText = "🔴 Offline";
+        let status = document.getElementById("systemStatus");
+
+            status.innerText = "🔴 Offline";
+            status.style.color = "red";
 
         showMessage("No internet connection");
     }
