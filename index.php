@@ -191,32 +191,47 @@ updateClock();
 
 
 
+<script>
 function deleteRecord(year, caseNo) {
 
     fetch(`delete.php?year=${year}&case_no=${caseNo}`)
     .then(response => response.text())
     .then(data => {
 
-        // remove row instantly
+        data = data.trim();
+
+        if (data !== "success") {
+            alert(data);
+            return;
+        }
+
         let row = document.getElementById(`row-${year}-${caseNo}`);
 
         if (row) {
             row.remove();
 
-            // update total count
             let countElement = document.getElementById("recordCount");
 
             let current = parseInt(countElement.innerText);
 
-            countElement.innerText = current - 1;
+            if (current > 0) {
+                countElement.innerText = current - 1;
+            }
         }
 
     })
     .catch(error => {
-        alert("Delete failed");
+
+        if (!navigator.onLine) {
+            alert("No internet connection");
+        } else {
+            alert("Server connection failed");
+        }
+
         console.error(error);
     });
 }
+</script>
 </script>
 </body>
 </html>
