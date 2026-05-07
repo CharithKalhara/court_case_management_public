@@ -41,6 +41,10 @@ jobs:
 
             docker stop nadu || true
             docker rm nadu || true
+            docker stop nginx_server || true
+            docker rm nginx_server || true
+            docker stop php_app || true
+            docker rm php_app || true
 
             docker run -d \
               --name nadu \
