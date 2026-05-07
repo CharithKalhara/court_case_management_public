@@ -275,13 +275,15 @@ setInterval(async () => {
 
         wasOffline = false;
 
-    } } catch {
+    } catch {
 
-    wasOffline = true;
+        wasOffline = true;
 
-    document.getElementById("statusContent").innerHTML =
-        "<span style='color:red;'>🔴 Offline</span>";
-}
+        document.getElementById("statusContent").innerHTML =
+            "<span style='color:red;'>🔴 Offline</span>";
+    }
+
+}, 3000);s
 </script>
 </script>
 </body>
