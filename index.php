@@ -213,7 +213,12 @@ function showMessage(message) {
     });
 
     window.addEventListener("online", () => {
-        showMessage("Internet connection restored");
+
+    showMessage("Internet connection restored");
+
+    setTimeout(() => {
+        location.reload();
+    }, 1000);
     });
 
 function clearMessage() {
