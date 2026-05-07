@@ -222,11 +222,15 @@ function clearMessage() {
 
 function deleteRecord(year, caseNo) {
 
+    // if offline do nothing
+    if (wasOffline) {
+        return;
+    }
+
     let row = document.getElementById(`row-${year}-${caseNo}`);
 
     if (!row) return;
 
-    // keep backup
     let parent = row.parentNode;
     let next = row.nextSibling;
 
@@ -241,9 +245,7 @@ function deleteRecord(year, caseNo) {
 
         if (data !== "success") {
 
-            // restore row if delete failed
             parent.insertBefore(row, next);
-
             return;
         }
 
@@ -258,7 +260,6 @@ function deleteRecord(year, caseNo) {
     })
     .catch(error => {
 
-        // restore row if network/server failed
         parent.insertBefore(row, next);
 
         console.error(error);
