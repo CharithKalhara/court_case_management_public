@@ -189,9 +189,6 @@ function updateClock() {
 setInterval(updateClock, 1000);
 updateClock();
 
-
-
-<script>
 function deleteRecord(year, caseNo) {
 
     fetch(`delete.php?year=${year}&case_no=${caseNo}`)
