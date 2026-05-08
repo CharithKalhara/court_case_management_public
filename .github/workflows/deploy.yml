@@ -10,16 +10,28 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
-    - name: Checkout Repository
-      uses: actions/checkout@v4
+      - name: Setup SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
 
-    - name: Deploy Website Files
-      uses: easingthemes/ssh-deploy@main
-      env:
-        SSH_PRIVATE_KEY: ${{ secrets.OCI_SSH_KEY }}
-        REMOTE_HOST: ${{ secrets.OCI_HOST }}
-        REMOTE_USER: ubuntu
-        SOURCE: "./"
-        TARGET: "/var/www/html"
-        EXCLUDE: "/.git/, /.github/, /data/"
+          ssh-keyscan -H ${{ secrets.HOST }} >> ~/.ssh/known_hosts
+
+      - name: Deploy Website Files
+        run: |
+          rsync -avz --delete \
+            --no-perms \
+            --no-owner \
+            --no-group \
+            ./ \
+            ${{ secrets.SSH_USER }}@${{ secrets.HOST }}:/var/www/html/
+
+      - name: Restart Nginx
+        run: |
+          ssh ${{ secrets.SSH_USER }}@${{ secrets.HOST }} "
+            sudo systemctl restart nginx
+          "
