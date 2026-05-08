@@ -1,4 +1,4 @@
-name: Deploy OCI Docker App
+name: Deploy to OCI
 
 on:
   push:
@@ -11,39 +11,15 @@ jobs:
 
     steps:
 
-      - name: Checkout code
-        uses: actions/checkout@v4
+    - name: Checkout Repository
+      uses: actions/checkout@v4
 
-      - name: Login to Docker Hub
-        uses: docker/login-action@v3
-        with:
-          username: ${{ secrets.DOCKER_USERNAME }}
-          password: ${{ secrets.DOCKER_PASSWORD }}
-
-      - name: Build Docker Image
-        run: |
-          docker build -t charithkalhara/nadu-app .
-
-      - name: Push Docker Image
-        run: |
-          docker push charithkalhara/nadu-app
-
-      - name: Deploy to OCI
-        uses: appleboy/ssh-action@master
-        with:
-          host: ${{ secrets.OCI_HOST }}
-          username: ubuntu
-          key: ${{ secrets.OCI_SSH_KEY }}
-
-          script: |
-            cd /home/ubuntu/nadu
-
-            echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
-
-            docker compose down
-
-            docker rmi charithkalhara/nadu-app || true
-
-            docker pull charithkalhara/nadu-app
-
-            docker compose up -d --force-recreate
+    - name: Deploy Website Files
+      uses: easingthemes/ssh-deploy@main
+      env:
+        SSH_PRIVATE_KEY: ${{ secrets.OCI_SSH_KEY }}
+        REMOTE_HOST: ${{ secrets.OCI_HOST }}
+        REMOTE_USER: ubuntu
+        SOURCE: "./"
+        TARGET: "/var/www/html"
+        EXCLUDE: "/.git/, /.github/, /data/"
