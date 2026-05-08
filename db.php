@@ -3,9 +3,9 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-$conn = new SQLite3('/var/www/data/nadu.db');
-
-if (!$conn) {
-    die("Database connection failed");
+try {
+    $conn = new SQLite3('/var/www/data/nadu.db');
+} catch (Exception $e) {
+    die("Database connection failed: " . $e->getMessage());
 }
 ?>
