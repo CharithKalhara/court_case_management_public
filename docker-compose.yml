@@ -1,8 +1,0 @@
-services:
-  app:
-    build: .
-    container_name: nadu_app
-    ports:
-      - "80:80"
-    volumes:
-      - /var/www/data:/var/www/data
